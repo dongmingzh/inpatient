@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="no">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#f7f8fa">
 <title>待住院患者名单</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -914,6 +914,346 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .bottom-bar { padding-left: 8px; padding-right: 8px; gap: 4px; }
   .bottom-bar .share-selected-btn { padding-left: 14px; padding-right: 14px; }
 }
+
+/* ========== 2026 精简视觉系统：更像长期使用的工具，而非展示型页面 ========== */
+:root {
+  --color-primary: #356fda;
+  --color-primary-dark: #2455b5;
+  --color-primary-light: #edf3ff;
+  --color-danger: #c43d45;
+  --color-danger-light: #fff0f1;
+  --color-warning: #ad651c;
+  --color-warning-light: #fff6e9;
+  --color-success: #16836d;
+  --color-success-light: #eaf7f3;
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-text: #202124;
+  --color-text-secondary: #5f6368;
+  --color-text-tertiary: #8a9098;
+  --color-border: #e1e5ea;
+  --header-height: auto;
+  --bottom-bar-height: 64px;
+}
+
+html, body { background: #e9edf2; }
+
+.app {
+  background: #f7f8fa;
+  box-shadow: 0 0 0 1px rgba(23, 26, 31, 0.04);
+}
+
+.header {
+  height: auto;
+  display: block;
+  padding: 20px 18px 12px;
+  color: var(--color-text);
+  background: rgba(249, 250, 252, 0.97);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+}
+.header-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.header-brand {
+  align-items: flex-start;
+  gap: 0;
+}
+.brand-mark { display: none; }
+.brand-copy { gap: 3px; }
+.header-title {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 720;
+  letter-spacing: -0.6px;
+}
+.header-subtitle {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.header-count {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 17px;
+}
+.header-btn {
+  width: auto;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+}
+.header-btn:hover { background: #edf2fa; color: var(--color-primary-dark); }
+.header-btn:active { background: #e3ebf7; transform: none; }
+.header-btn + .header-btn { margin-left: 1px; }
+
+.fab {
+  position: static;
+  width: auto;
+  min-width: 70px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  background: var(--color-primary);
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.fab-plus { font-size: 18px; }
+.fab:active { transform: none; background: var(--color-primary-dark); box-shadow: none; }
+
+.search-bar {
+  padding: 10px 18px;
+  background: var(--color-bg);
+}
+.search-input-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+}
+.search-input-wrap:focus-within {
+  border-color: #aab8dc;
+  box-shadow: 0 0 0 3px rgba(40, 88, 199, 0.08);
+}
+.search-input-wrap .icon { color: var(--color-text-tertiary); font-size: 14px; }
+
+.tab-bar {
+  gap: 22px;
+  margin: 0;
+  padding: 0 18px;
+  border: none;
+  border-radius: 0;
+  background: var(--color-bg);
+}
+.tab-btn {
+  flex: none;
+  padding: 14px 0 11px;
+  border-radius: 0;
+  color: var(--color-text-tertiary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.tab-btn.active {
+  color: var(--color-primary-dark);
+  background: none;
+  box-shadow: inset 0 -2px 0 var(--color-primary);
+}
+.tab-count,
+.tab-btn.active .tab-count {
+  margin-left: 5px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+}
+
+.summary-bar {
+  min-height: 42px;
+  margin: 0;
+  padding: 0 18px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-tertiary);
+}
+.local-status { font-weight: 500; }
+.local-status-dot {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+.summary-text { color: var(--color-text-secondary); }
+
+.main-content {
+  padding: 8px 14px calc(var(--bottom-bar-height) + 24px);
+}
+
+.patient-list {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.patient-card {
+  min-height: 116px;
+  padding: 16px 14px;
+  gap: 12px;
+  overflow: visible;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--color-surface);
+}
+.patient-card:last-child { border-bottom: none; }
+.patient-card::before { display: none; }
+.patient-card:hover { box-shadow: none; background: #fbfbfa; }
+.patient-card:active { transform: none; background: #f3f6fb; }
+.patient-card:focus-within {
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+.patient-card.selected {
+  border-color: var(--color-border);
+  background: #eef4ff;
+}
+.patient-card .select-check {
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+  border: 1.5px solid #c9ccd0;
+  background: transparent;
+}
+.patient-card .card-header {
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.patient-card .card-name {
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.1px;
+}
+.patient-card .card-gender,
+.patient-card .card-gender.male,
+.patient-card .card-gender.female {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+}
+.patient-card .card-gender::before {
+  content: "·";
+  margin-right: 7px;
+  color: #c4c6c9;
+}
+.card-meta { min-height: 20px; }
+.date-pill,
+.date-pill.overdue,
+.date-pill.today,
+.date-pill.soon,
+.status-pill.notified {
+  gap: 7px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.date-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8bbc0;
+}
+.date-pill.overdue::before { background: var(--color-danger); }
+.date-pill.today::before { background: #d78b22; }
+.date-pill.soon::before { background: var(--color-primary); }
+.status-pill.notified::before {
+  content: "·";
+  color: #c4c6c9;
+}
+.patient-card .card-actions {
+  gap: 16px;
+  margin-top: 12px;
+}
+.patient-card .card-action-btn,
+.card-action-btn.notify-btn,
+.card-action-btn.undo-btn,
+.card-action-btn.edit-btn {
+  min-height: 28px;
+  padding: 4px 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+}
+.card-action-btn.notify-btn { color: var(--color-primary); }
+.card-action-btn.undo-btn { color: var(--color-warning); }
+.card-action-btn:hover { text-decoration: underline; }
+.patient-card.notified { background: #fafbfc; }
+.patient-card.notified .card-name { color: #4f545b; }
+
+.empty-state {
+  min-height: 310px;
+  padding: 48px 32px;
+}
+.empty-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: none;
+  font-size: 23px;
+  filter: grayscale(1);
+}
+.empty-title { font-size: 17px; }
+
+.bottom-bar {
+  height: var(--bottom-bar-height);
+  padding: 0 14px var(--safe-bottom);
+  border-top: 1px solid var(--color-border);
+  background: rgba(250, 251, 253, 0.97);
+  box-shadow: none;
+}
+.bottom-bar .select-all-btn {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+}
+.bottom-bar .selected-count {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+.bottom-bar .share-selected-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  font-size: 13px;
+}
+.bottom-bar .share-selected-btn:disabled { display: none; }
+.bottom-bar .share-current-btn,
+.bottom-bar .share-current-btn:disabled {
+  display: block;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid #d9dad6;
+}
+.bottom-bar.has-selection .share-current-btn { display: none; }
+
+@media (max-width: 420px) {
+  .header-count { display: inline; }
+}
+@media (max-width: 380px) {
+  .header { padding: 18px 14px 11px; }
+  .header-title { font-size: 25px; }
+  .header-tools { margin-top: 14px; }
+  .header-btn { padding: 0 8px; }
+  .tab-bar, .summary-bar { padding-left: 14px; padding-right: 14px; }
+}
 </style>
 </head>
 <body>
@@ -921,17 +1261,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 <div class="app" id="app">
   <!-- 顶部导航 -->
   <header class="header">
-    <div class="header-brand">
-      <span class="brand-mark">住</span>
-      <div class="brand-copy">
-        <span class="header-title">待住院名单</span>
-        <span class="header-subtitle">轻量、本地、离线</span>
+    <div class="header-main">
+      <div class="header-brand">
+        <div class="brand-copy">
+          <span class="header-title">待住院</span>
+          <span class="header-subtitle"><span class="header-count" id="headerCount">0 人</span> · 本地名单</span>
+        </div>
       </div>
+      <button class="fab" id="fab" title="添加患者" aria-label="添加患者"><span class="fab-plus">＋</span>新增</button>
     </div>
-    <span class="header-count" id="headerCount">0 人</span>
-    <button class="header-btn" id="btnSearch" title="搜索" aria-label="搜索">🔍</button>
-    <button class="header-btn" id="btnParse" title="粘贴解析" aria-label="粘贴解析">📋</button>
-    <button class="header-btn" id="btnData" title="数据备份" aria-label="数据备份">⋯</button>
+    <div class="header-tools" aria-label="名单工具">
+      <button class="header-btn" id="btnSearch" title="搜索" aria-label="搜索">搜索</button>
+      <button class="header-btn" id="btnParse" title="粘贴解析" aria-label="粘贴解析">批量录入</button>
+      <button class="header-btn" id="btnData" title="数据备份" aria-label="数据备份">数据</button>
+    </div>
   </header>
 
   <!-- 搜索栏 -->
@@ -958,9 +1301,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
   <!-- 主内容区 -->
   <main class="main-content" id="mainContent"></main>
-
-  <!-- 添加按钮 -->
-  <button class="fab" id="fab" title="添加患者" aria-label="添加患者"><span class="fab-plus">＋</span>新增</button>
 
   <!-- 底部选择操作栏 -->
   <div class="bottom-bar" id="bottomBar">
@@ -1239,7 +1579,7 @@ function renderList() {
       <div class="empty-state">
         <div class="empty-icon">📋</div>
         <div class="empty-title">还没有记录</div>
-        <div class="empty-desc">点击右下角的 <strong>+</strong> 按钮<br>添加第一位待住院患者</div>
+        <div class="empty-desc">点击右上角的“新增”<br>添加第一位待住院患者</div>
       </div>`;
   } else if (filtered.length === 0 && searchInput.value.trim()) {
     mainContent.innerHTML = `
@@ -1309,7 +1649,7 @@ function renderCard(p) {
         </div>
         <div class="card-meta">
           ${p.admissionDate
-            ? `<span class="date-pill ${p.notified ? '' : dateInfo.kind}">◷ ${dateInfo.label}</span>`
+            ? `<span class="date-pill ${p.notified ? '' : dateInfo.kind}">${dateInfo.label}</span>`
             : `<span class="date-pill">日期未填写</span>`}
           ${p.notified ? '<span class="status-pill notified">已通知</span>' : ''}
         </div>
@@ -1446,7 +1786,7 @@ function clearSelection() {
 function updateSelectionUI() {
   const count = selectedIds.size;
   bottomBar.classList.add('active');
-  fab.classList.add('shifted');
+  bottomBar.classList.toggle('has-selection', count > 0);
   if (count > 0) {
     selectedCount.textContent = '已选 ' + count + ' 人';
     shareSelectedBtn.disabled = false;
